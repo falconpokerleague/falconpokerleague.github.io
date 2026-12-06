@@ -188,8 +188,8 @@ html body #fpl-home .hm-title{font-size:clamp(3rem,11vw,5.6rem)}
 /* With a count on the night, the link drops under the pill instead of crowding it on the same line
    (Jason, 2026-10-28: on a phone "the pill [is] right by the RSVP link and is hard to see"). */
 #fpl-schedule .rsvpn + a.rs{display:block;margin-top:8px}
-/* The merged head count for the game the owner has built his list for (schedule.json `rsvp`:
-   his sheet's checked names plus the site's RSVPs, one per person). That night only. */
+/* The head count (schedule.json `rsvp`): his sheet's checked names plus the site's RSVPs, one per
+   person, for the game he has built his list for; the site's own RSVPs on any other night (2026-11-02). */
 /* Jason, 2026-10-28 (from four mockups, review/rsvp-pill-designs.html): "The solid cyan with
    breathing glow is our pick" — a filled cyan pill, the number a step larger, whose halo swells
    and fades every 2.6 s so the count is the one thing on the row that moves. Still for anyone
@@ -394,8 +394,8 @@ html body #fpl-home .hm-title{font-size:clamp(3rem,11vw,5.6rem)}
     }
     // The owner's named game ("Ducky Game", a birthday) — his wording from his own sheet, as text.
     if (n.event) { venue.appendChild(el("span", "ev", n.event)); }
-    // The merged head count for the game the owner has built his list for (schedule.json
-    // `rsvp`: his sheet's checked names plus the site's, one per person). Null on other nights.
+    // The head count (schedule.json `rsvp`): merged with his checked list on the night he has
+    // one, the site's own RSVPs otherwise. Null when nobody has said yes.
     if (typeof n.rsvp === "number" && n.rsvp > 0) { venue.appendChild(rsvpPill(n.rsvp)); }
     var rs = rsvpLink(n);
     if (rs) { venue.appendChild(rs); }
