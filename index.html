@@ -226,6 +226,8 @@ html body #fpl-home .hm-title{font-size:clamp(3rem,11vw,5.6rem)}
 #fpl-home .hm-then .t{color:var(--fpl-gold);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
 /* The named game keeps the owner's casing ("GG's Birthday"), smaller and bold rather than the
    spaced capitals the time uses: capitals made it shout and run off a phone line. */
+#fpl-home .hm-small .hod{display:block;margin-top:4px}
+#fpl-home .hm-small .hod b{font-weight:700}
 #fpl-home .hm-then .t.ev{color:var(--fpl-pink);text-transform:none;letter-spacing:0;font-size:.82rem;font-weight:700}
 #fpl-home .hm-links{margin:12px 0 0;display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
 
@@ -337,6 +339,8 @@ html body #fpl-home .hm-title{font-size:clamp(3rem,11vw,5.6rem)}
       if (n.multiplier > 1) small.appendChild(el("span", "dbl", n.multiplier === 2 ? "Double points" : n.multiplier === 3 ? "Triple points" : "×" + n.multiplier + " points"));
       // The owner's named game ("Ducky Game", a birthday), from his schedule sheet, as text.
       if (n.event) small.appendChild(el("span", "ev", n.event));
+      // The owner's hand of the day ("Full House"), from his schedule sheet, as text.
+      if (n.hand) { var hd = el("span", "hod"); hd.appendChild(el("b", null, "Hand of the day: ")); hd.appendChild(document.createTextNode(n.hand)); small.appendChild(hd); }
       // The head count for this game: merged once the owner has built his list (schedule.json
       // `rsvp`: his sheet's checked names plus the site's, one per person); the site's own count before that.
       if (typeof n.rsvp === "number" && n.rsvp > 0) {

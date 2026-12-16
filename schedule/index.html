@@ -181,6 +181,9 @@ html body #fpl-home .hm-title{font-size:clamp(3rem,11vw,5.6rem)}
 /* The owner's named game for the night (schedule.json `event`: "Ducky Game", "Bounty Game", a
    birthday). Pink so it reads as a different kind of note from the gold points lines. */
 #fpl-schedule .ev{display:block;color:var(--fpl-pink);font-size:.8rem;font-weight:700;margin-top:2px}
+/* The hand of the day (schedule.json `hand`, from the owner's grid since 2026-12-16). */
+#fpl-schedule .hod{display:block;font-size:.8rem;margin-top:2px;opacity:.85}
+#fpl-schedule .hod b{font-weight:700}
 /* RSVP for that game: one tap from the schedule to the RSVP page with the game preselected
    (Jason, 2026-10-24: "one less click is better"). Upcoming games only. */
 #fpl-schedule a.rs{display:inline-block;margin-top:6px;color:var(--fpl-cyan);font-size:.8rem;font-weight:700;text-decoration:none;letter-spacing:.04em}
@@ -256,6 +259,7 @@ html body #fpl-home .hm-title{font-size:clamp(3rem,11vw,5.6rem)}
 #fpl-schedule .fpl-grid .gt{font-size:.78rem;color:var(--fpl-gold)}
 #fpl-schedule .fpl-grid .gw{font-size:.74rem;color:var(--fpl-gold);line-height:1.2}
 #fpl-schedule .fpl-grid .ge{font-size:.76rem;color:var(--fpl-pink);font-weight:700;line-height:1.2}
+#fpl-schedule .fpl-grid .ghd{font-size:.74rem;line-height:1.2;opacity:.85}
 #fpl-schedule .fpl-grid a.rs{margin-top:auto;padding-top:4px;font-size:.74rem}
 #fpl-schedule .fpl-grid .gd.today .gt{color:var(--fpl-cyan);font-weight:800}
 #fpl-schedule[data-view="grid"] .fpl-grid[hidden]{display:none}
@@ -394,6 +398,8 @@ html body #fpl-home .hm-title{font-size:clamp(3rem,11vw,5.6rem)}
     }
     // The owner's named game ("Ducky Game", a birthday) — his wording from his own sheet, as text.
     if (n.event) { venue.appendChild(el("span", "ev", n.event)); }
+    // The owner's hand of the day ("Full House"), his wording, as text.
+    if (n.hand) { var hd = el("span", "hod"); hd.appendChild(el("b", null, "Hand of the day: ")); hd.appendChild(document.createTextNode(n.hand)); venue.appendChild(hd); }
     // The head count (schedule.json `rsvp`): merged with his checked list on the night he has
     // one, the site's own RSVPs otherwise. Null when nobody has said yes.
     if (typeof n.rsvp === "number" && n.rsvp > 0) { venue.appendChild(rsvpPill(n.rsvp)); }
@@ -495,6 +501,7 @@ html body #fpl-home .hm-title{font-size:clamp(3rem,11vw,5.6rem)}
         if (n.multiplier > 1) { cell.appendChild(el("div", "gb", multLabel(n.multiplier))); }
         if (n.reasons && n.reasons.length) { cell.appendChild(el("div", "gw", n.reasons.join(" \u00b7 "))); }
         if (n.event) { cell.appendChild(el("div", "ge", n.event)); }
+        if (n.hand) { cell.appendChild(el("div", "ghd", "Hand: " + n.hand)); }
         if (typeof n.rsvp === "number" && n.rsvp > 0) { cell.appendChild(rsvpPill(n.rsvp)); }
         var rs = rsvpLink(n);
         if (rs) { cell.appendChild(rs); }
