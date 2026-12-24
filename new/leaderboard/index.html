@@ -126,7 +126,7 @@ footer.site span{color:#c3c7d0;overflow-wrap:anywhere}
       <a href="/new/schedule/">Schedule</a>
       <a href="/new/results/">Recent games</a>
       <a href="/new/venues/">Venues</a>
-      <a href="https://app.falconpokerleague.com/rsvp">RSVP</a>
+      <a href="https://app.falconpokerleague.com/rsvp?look=new">RSVP</a>
       <button class="theme" type="button">Light mode</button>
   </nav>
   <a class="logo" href="/new/"><img src="/new/assets/neon.webp" width="1400" height="468" alt="Falcon Poker League"></a>
@@ -150,7 +150,7 @@ function getFeed(name, query) {
   return fetch("https://app.falconpokerleague.com/" + name + ".json" + (query || ""), { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
 }
-function rsvpUrl(iso) { return "https://app.falconpokerleague.com/rsvp?night=" + encodeURIComponent(iso); }
+function rsvpUrl(iso) { return "https://app.falconpokerleague.com/rsvp?look=new&night=" + encodeURIComponent(iso); }
 function points(m) { return m === 2 ? "Double points" : m === 3 ? "Triple points" : "×" + m + " points"; }
 // "Noon" reads lowercase inside a sentence; a clock time keeps its case.
 function clock(t) { return /^[A-Za-z]+$/.test(t || "") ? t.toLowerCase() : t || ""; }
