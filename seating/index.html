@@ -51,13 +51,15 @@ li b{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:#c4161f;c
         || "Seats aren't drawn yet. They'll show up here on their own."));
       return;
     }
-    d.tables.forEach(function (t) {
+    function block(title, rows) {
       var s = el("section"), ol = el("ol");
-      s.appendChild(el("h2", null, "Table " + t.table));
-      t.seats.forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(el("span", null, x[1])); ol.appendChild(li); });
+      s.appendChild(el("h2", null, title));
+      rows.forEach(function (x) { var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(el("span", null, x[1])); ol.appendChild(li); });
       s.appendChild(ol);
       list.appendChild(s);
-    });
+    }
+    d.tables.forEach(function (t) { block("Table " + t.table, t.seats); });
+    if ((d.waitlist || []).length) block("Waitlist", d.waitlist.map(function (n, i) { return [i + 1, n]; }));
   }
   function load() {
     if (document.hidden) return;
