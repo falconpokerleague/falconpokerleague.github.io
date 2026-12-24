@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard · Falcon Poker League</title>
+<meta name="description" content="Current season standings, updated after every game night.">
+<link rel="canonical" href="https://falconpokerleague.com/new/leaderboard/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Falcon Poker League">
+<meta property="og:title" content="Leaderboard · Falcon Poker League">
+<meta property="og:description" content="Current season standings, updated after every game night.">
+<meta property="og:url" content="https://falconpokerleague.com/new/leaderboard/">
+<meta property="og:image" content="https://falconpokerleague.com/new/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Neon Falcon Poker League sign with three aces and poker chips">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="/new/assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Zilla+Slab:wght@700&display=swap">
+
+<script>
+(function () {
+  var root = document.documentElement, m = null;
+  try { m = /(?:^|; )fpl_theme=(light|dark)/.exec(document.cookie); } catch (e) {}   // cookies blocked: stay dark
+  root.setAttribute("data-theme", m ? m[1] : "dark");
+  function label() {
+    var b = document.querySelector(".theme");
+    if (b) b.textContent = root.getAttribute("data-theme") === "light" ? "Dark mode" : "Light mode";
+  }
+  document.addEventListener("DOMContentLoaded", label);
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".theme")) return;
+    var t = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", t);
+    var ours = /(^|\.)falconpokerleague\.com$/.test(location.hostname);
+    try {
+      document.cookie = "fpl_theme=" + t + "; path=/; max-age=34560000; SameSite=Lax" +
+        (ours ? "; domain=falconpokerleague.com; Secure" : "");
+    } catch (e) {}
+    label();
+  });
+})();
+</script><style>
+/* The league's look (owner's neon falcon logo; owner picked dark with light as a choice, 2026-12-23).
+   Shared by the public site (scripts/build_site.py) and the RSVP page. Dark is the default;
+   data-theme="light" on <html> switches it (see _theme.html). One rule: the logo is the only neon. */
+:root{--red:#c4161f;--blue:#1d3f9e;--navy:#0f1f55;color-scheme:dark;
+  --bg:#0e1836;--tile:#17244c;--ink:#f3f5fb;--soft:#b7c1dc;--rule:#2f3f6e;--head:#fff;--link:#a9c2ff;--hot:#ff8b91}
+:root[data-theme=light]{color-scheme:light;
+  --bg:#fff;--tile:#fff;--ink:#15171c;--soft:#555b66;--rule:#d9dce3;--head:#1d3f9e;--link:#1d3f9e;--hot:#c4161f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
+  font:400 1.0625rem/1.45 Barlow,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.in{max-width:1080px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;font-weight:700;line-height:1.1;margin:0;
+  font-variant-numeric:lining-nums}
+h2{font-size:1.9rem;color:var(--head)}
+h3{font-size:1.45rem}
+p{margin:0}
+a{color:var(--link);font-weight:600;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #5b8cff;outline-offset:3px}
+.sub{margin-top:4px;color:var(--soft)}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:6px}
+
+/* header: black, so the neon sign sits on a dark wall in either theme */
+.top{background:#000;color:#fff}
+.top .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 30px;padding-block:8px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.top nav a,.theme{color:#fff;font-family:inherit;font-size:1.0625rem;font-weight:500;line-height:1.45;text-decoration:none;padding:10px 0}
+.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.theme{background:none;border:0;cursor:pointer;color:#c3c7d0}
+.theme:hover{color:#fff}
+.logo img{display:block;width:190px;height:auto}
+.top.big .in{flex-direction:column;justify-content:center}
+.top.big nav{justify-content:center}
+.top.big .logo img{width:min(680px,100%);margin:0 auto;padding:18px 0 34px}
+.band{background:var(--blue);color:#fff;padding-block:34px}
+.band h1{font-size:clamp(2.2rem,6vw,3.2rem)}
+.band p{margin-top:8px;font-size:1.15rem}
+.pg{padding-block:40px 60px}
+
+/* tags: solid for the owner's named games, outlined for extra points */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.tags span{background:#2458d6;color:#fff;font-weight:700;padding:3px 11px;border-radius:5px}
+.tags .x2{background:none;color:var(--hot);box-shadow:inset 0 0 0 2px currentColor}
+
+/* hand of the day, drawn as cards */
+.hand{display:flex;align-items:center;gap:12px;margin-top:4px}
+.fan{display:flex;flex:none;gap:3px}
+.pc{position:relative;width:34px;aspect-ratio:5/7;border-radius:5px;background:#fff;color:#111;
+  box-shadow:0 0 0 1px rgba(20,25,40,.28);font:700 1rem/1 "Zilla Slab",Georgia,serif;font-variant-numeric:lining-nums;padding:3px 4px}
+.pc.r{color:var(--red)}
+.pc i{position:absolute;inset:auto 0 3px;text-align:center;font:1.25rem/1 "Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif}
+.pc.bk{background:var(--blue);border:3px solid #fff;display:grid;place-items:center;padding:0}
+.pc.bk img{width:88%;height:auto}
+
+footer.site{background:#000;color:#fff}
+footer.site .in{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center;justify-content:center;padding-block:40px}
+footer.site img{width:260px;height:274px}
+footer.site p+p{margin-top:12px}
+footer.site a{color:#fff;display:block}
+footer.site span{color:#c3c7d0;overflow-wrap:anywhere}
+@media(min-width:721px){
+  .row .pc{width:42px;font-size:1.15rem}.row .pc i{font-size:1.5rem}
+  .row .hand{display:block}.row .hand .fan{margin-bottom:6px}
+}
+@media(max-width:720px){
+  .top .in{justify-content:center}.top nav{justify-content:center;gap:0 20px}
+  .logo{order:2}.logo img{width:210px;padding:8px 0 6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav aria-label="Site">
+      <a href="/new/">Home</a>
+      <a href="/new/leaderboard/" aria-current="page">Leaderboard</a>
+      <a href="/new/schedule/">Schedule</a>
+      <a href="/new/results/">Recent games</a>
+      <a href="/new/venues/">Venues</a>
+      <a href="https://app.falconpokerleague.com/rsvp">RSVP</a>
+      <button class="theme" type="button">Light mode</button>
+  </nav>
+  <a class="logo" href="/new/"><img src="/new/assets/neon.webp" width="1400" height="468" alt="Falcon Poker League"></a>
+</div></header>
+<main>
+<script>
+/* Shared by the site's pages. Every value from a feed goes in as text, never as markup. */
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = String(text);
+  return n;
+}
+function add(parent) {
+  for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
+  return parent;
+}
+function $(id) { return document.getElementById(id); }
+function num(n) { return Math.round(Number(n || 0)).toLocaleString("en-US"); }
+function getFeed(name, query) {
+  return fetch("https://app.falconpokerleague.com/" + name + ".json" + (query || ""), { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+}
+function rsvpUrl(iso) { return "https://app.falconpokerleague.com/rsvp?night=" + encodeURIComponent(iso); }
+function points(m) { return m === 2 ? "Double points" : m === 3 ? "Triple points" : "×" + m + " points"; }
+// "Noon" reads lowercase inside a sentence; a clock time keeps its case.
+function clock(t) { return /^[A-Za-z]+$/.test(t || "") ? t.toLowerCase() : t || ""; }
+// The owner's named game (his wording) and any extra points.
+function tags(n) {
+  if (!n.event && !(n.multiplier > 1)) return null;
+  return add(el("div", "tags"), n.event ? el("span", null, n.event) : null,
+    n.multiplier > 1 ? el("span", "x2", points(n.multiplier)) : null);
+}
+// The hand of the day. The cards are one example of the hand; the words are the owner's.
+var HANDS = { threeofakind: "9S 9H 9C", straight: "5C 6D 7S 8H 9C", flush: "AH JH 8H 5H 2H", fullhouse: "QS QH QC 7D 7S",
+  fourofakind: "9S 9H 9C 9D", twopair: "KS KD 8C 8H", straightflush: "5S 6S 7S 8S 9S", royalflush: "10H JH QH KH AH" };
+var SUITS = { S: "\u2660", H: "\u2665", D: "\u2666", C: "\u2663" };
+function fan(hand) {
+  var key = hand.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/^3/, "three").replace(/^4/, "four").replace("okind", "ofakind").replace("ofaofakind", "ofakind");
+  var cards = HANDS[key], f = el("span", "fan");
+  f.setAttribute("aria-hidden", "true");
+  if (key === "progressive") {
+    for (var i = 0; i < 5; i++) { var img = el("img"); img.src = "/new/assets/falcon.png"; img.alt = ""; f.appendChild(add(el("span", "pc bk"), img)); }
+    return f;
+  }
+  if (!cards) return null;
+  cards.split(" ").forEach(function (c) {
+    var s = c.slice(-1);
+    f.appendChild(add(el("span", "pc" + (s === "H" || s === "D" ? " r" : ""), c.slice(0, -1)), el("i", null, SUITS[s] + "\uFE0E")));
+  });
+  return f;
+}
+</script>
+<style>
+.find{display:block;margin-bottom:34px;font-weight:600}
+input{display:block;width:min(420px,100%);font:inherit;font-weight:400;font-size:1.1rem;padding:12px 14px;margin-top:6px;border:2px solid var(--soft);border-radius:6px;background:var(--tile);color:var(--ink)}
+.tier{margin-bottom:44px}
+.deal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:16px;align-items:start}
+.pl{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;perspective:1200px;display:block;width:100%}
+.turn{display:block;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.up .turn{transform:rotateX(180deg)}
+.f,.b{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px}
+.f{min-height:76px;padding:14px 18px;background:var(--tile);border:1px solid var(--rule);display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;align-items:center;gap:12px}
+.b,.up .f{position:absolute;inset:0;overflow:hidden}
+.up .b{position:relative;inset:auto}
+.f>:first-child{font:700 1.7rem "Zilla Slab",Georgia,serif;color:var(--soft);font-variant-numeric:lining-nums}
+.f b{font-size:1.25rem}
+.f>:last-child{font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums}
+.b{display:block;padding:16px;background:var(--navy);color:#fff;transform:rotateX(180deg)}
+.hd{display:flex;justify-content:space-between;gap:12px;font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.st span{background:var(--blue);border-radius:6px;padding:8px 10px;font-size:.95rem;line-height:1.25;color:#d3defa}
+.st b{display:block;font-size:1.25rem;color:#fff;font-variant-numeric:tabular-nums}
+.ci{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 2px 10px}
+.ci b{font-size:1.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips i{width:22px;height:22px;border-radius:50%;border:4px dashed #fff;background:var(--c)}
+.chips .c1{border-color:var(--blue)}
+/* the logo's chip stack: circuit 1 red, 2 white, 3 blue, then round again */
+.c0{--c:#d01c26;--t:#fff}.c1{--c:#fff;--t:#16347f}.c2{--c:#2f6bff;--t:#fff}
+.vs{display:flex;flex-wrap:wrap;gap:6px}
+.vs span{border:1.5px solid #8fa8e6;border-radius:99px;padding:3px 10px;font-size:.9rem;color:#d3defa}
+.vs .on{background:var(--c);border-color:var(--c);color:var(--t);font-weight:700}
+@media(max-width:720px){.deal{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.turn{transition:none}}
+</style>
+<div class="band"><div class="in"><h1>Leaderboard</h1><p id="sub">Loading the standings…</p></div></div>
+<div class="in pg">
+  <p id="note" hidden></p>
+  <label class="find" id="find" hidden>Find your name<input id="q" type="search" autocomplete="off"></label>
+  <p id="count" role="status" class="sub" hidden></p>
+  <div id="board"></div>
+  <p class="sub" id="asof" hidden></p>
+</div>
+<script>
+function flipCard(p, b) {
+  var card = el("button", "pl"), turn = el("span", "turn"), back = el("span", "b"), st = el("span", "st");
+  card.type = "button";
+  card.setAttribute("aria-expanded", "false");
+  card.setAttribute("data-name", String(p.name || "").toLowerCase());
+  add(turn, add(el("span", "f"), el("span", null, p.rank), el("b", null, p.name), el("span", null, num(p.total))));
+  [["Games", num(p.games)], ["Outlasted", num(p.outlasted)], ["Faced", num(p.faced)],
+   ["Ratio", (Number(p.ratio || 0) * 100).toFixed(1) + "%"],
+   [b.top_finish === 3 ? "Top threes" : "Top twos", num(p.top2)], ["FPCs", num(p.fpc)]].forEach(function (x) {
+    add(st, add(el("span", null, x[0]), el("b", null, x[1])));
+  });
+  add(back, add(el("span", "hd"), el("span", null, p.name), el("span", null, num(p.total))), st);
+  // Circuits (from 2027): the count, one chip per finished circuit, and pills for the one in progress.
+  var done = p.circuits || 0, stops = b.venues || [];
+  if (typeof p.circuits === "number") {
+    var chips = el("span", "chips");
+    chips.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < done; i++) chips.appendChild(el("i", "c" + i % 3));
+    add(back, add(el("span", "ci"), el("span", null, "Venue circuits completed"), el("b", null, done), chips));
+  }
+  if (stops.length) {
+    var vs = el("span", "vs c" + done % 3);
+    stops.forEach(function (v, k) { vs.appendChild(el("span", p.venues && p.venues[k] ? "on" : "", v)); });
+    add(back, vs);
+  }
+  back.setAttribute("aria-hidden", "true");
+  card.addEventListener("click", function () {
+    var up = card.classList.toggle("up");
+    card.setAttribute("aria-expanded", String(up));
+    back.setAttribute("aria-hidden", String(!up));
+  });
+  return add(card, add(turn, back));
+}
+getFeed("board").then(function (b) {
+  var players = b.players || [];
+  if (b.empty || !players.length) {
+    $("sub").textContent = b.season_label || "";
+    $("note").textContent = "No games have been scored yet this season. Standings appear here after the first game night.";
+    $("note").hidden = false;
+    return;
+  }
+  $("sub").textContent = b.season_label + ", through game " + b.game_count + ". Tap a player to flip the card.";
+  // Tier numbers are labels from the feed; players arrive in rank order, and rank runs by tier.
+  var top = b.top_finish === 3 ? "top-three" : "top-two", bar = b.min_games || 0, alt = b.alternate_min_games;
+  var TIER = {
+    1: ["Finals qualified", "A " + top + " finish and " + bar + " or more games. Seated at the season final."],
+    5: ["Alternate", alt ? alt + " or more games and still no " + top + " finish. First in line for a seat." : ""],
+    2: ["Has a " + top.replace("-", " "), "Has the " + top + " finish, still short of " + bar + " games."],
+    3: ["Has the games in", bar + " or more games played, still needs a " + top + " finish."],
+    4: ["Still chasing", "No " + top + " finish yet."]
+  };
+  var last = null, deal = null;
+  players.forEach(function (p) {
+    if (p.tier !== last) {
+      last = p.tier;
+      var t = TIER[p.tier] || TIER[4];
+      deal = el("div", "deal");
+      add($("board"), add(el("section", "tier"), el("h2", null, t[0]), t[1] ? el("p", "sub", t[1]) : null, deal));
+    }
+    deal.appendChild(flipCard(p, b));
+  });
+  $("find").hidden = players.length < 2;
+  $("q").addEventListener("input", function () {
+    var q = $("q").value.trim().toLowerCase(), hits = 0;
+    document.querySelectorAll(".pl").forEach(function (c) {
+      c.hidden = c.getAttribute("data-name").indexOf(q) === -1;
+      if (!c.hidden) hits++;
+    });
+    document.querySelectorAll(".tier").forEach(function (t) { t.hidden = !t.querySelector(".pl:not([hidden])"); });
+    $("count").hidden = !q;
+    $("count").textContent = hits ? hits + (hits === 1 ? " player" : " players") + " found." : "No player by that name. Check the spelling, or clear the box to see everyone.";
+  });
+  if (b.updated) { $("asof").textContent = "Standings as of " + b.updated + "."; $("asof").hidden = false; }
+}).catch(function () {
+  $("sub").textContent = "";
+  $("note").textContent = "The standings could not be loaded just now. They are still being kept up to date. Please refresh in a few minutes.";
+  $("note").hidden = false;
+});
+</script>
+
+</main>
+<footer class="site"><div class="in">
+  <img src="/new/assets/better-1x.webp" srcset="/new/assets/better-1x.webp 1x, /new/assets/better-2x.webp 2x, /new/assets/better.webp 3x" width="260" height="274" alt="Play Better, Falcon Poker League" loading="lazy">
+  <div>
+    <p><a href="mailto:owner@falconpokerleague.com">Reach the league owner</a><span>owner@falconpokerleague.com</span></p>
+    <p><a href="mailto:website@falconpokerleague.com?subject=Website%20issue">Report a website problem</a><span>website@falconpokerleague.com</span></p>
+  </div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falcon Poker League</title>
+<meta name="description" content="Standings, results, schedule and venues for the Falcon Poker League.">
+<link rel="canonical" href="https://falconpokerleague.com/new/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Falcon Poker League">
+<meta property="og:title" content="Falcon Poker League">
+<meta property="og:description" content="Standings, results, schedule and venues for the Falcon Poker League.">
+<meta property="og:url" content="https://falconpokerleague.com/new/">
+<meta property="og:image" content="https://falconpokerleague.com/new/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Neon Falcon Poker League sign with three aces and poker chips">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="/new/assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Zilla+Slab:wght@700&display=swap">
+
+<script>
+(function () {
+  var root = document.documentElement, m = null;
+  try { m = /(?:^|; )fpl_theme=(light|dark)/.exec(document.cookie); } catch (e) {}   // cookies blocked: stay dark
+  root.setAttribute("data-theme", m ? m[1] : "dark");
+  function label() {
+    var b = document.querySelector(".theme");
+    if (b) b.textContent = root.getAttribute("data-theme") === "light" ? "Dark mode" : "Light mode";
+  }
+  document.addEventListener("DOMContentLoaded", label);
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".theme")) return;
+    var t = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", t);
+    var ours = /(^|\.)falconpokerleague\.com$/.test(location.hostname);
+    try {
+      document.cookie = "fpl_theme=" + t + "; path=/; max-age=34560000; SameSite=Lax" +
+        (ours ? "; domain=falconpokerleague.com; Secure" : "");
+    } catch (e) {}
+    label();
+  });
+})();
+</script><style>
+/* The league's look (owner's neon falcon logo; owner picked dark with light as a choice, 2026-12-23).
+   Shared by the public site (scripts/build_site.py) and the RSVP page. Dark is the default;
+   data-theme="light" on <html> switches it (see _theme.html). One rule: the logo is the only neon. */
+:root{--red:#c4161f;--blue:#1d3f9e;--navy:#0f1f55;color-scheme:dark;
+  --bg:#0e1836;--tile:#17244c;--ink:#f3f5fb;--soft:#b7c1dc;--rule:#2f3f6e;--head:#fff;--link:#a9c2ff;--hot:#ff8b91}
+:root[data-theme=light]{color-scheme:light;
+  --bg:#fff;--tile:#fff;--ink:#15171c;--soft:#555b66;--rule:#d9dce3;--head:#1d3f9e;--link:#1d3f9e;--hot:#c4161f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
+  font:400 1.0625rem/1.45 Barlow,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.in{max-width:1080px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;font-weight:700;line-height:1.1;margin:0;
+  font-variant-numeric:lining-nums}
+h2{font-size:1.9rem;color:var(--head)}
+h3{font-size:1.45rem}
+p{margin:0}
+a{color:var(--link);font-weight:600;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #5b8cff;outline-offset:3px}
+.sub{margin-top:4px;color:var(--soft)}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:6px}
+
+/* header: black, so the neon sign sits on a dark wall in either theme */
+.top{background:#000;color:#fff}
+.top .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 30px;padding-block:8px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.top nav a,.theme{color:#fff;font-family:inherit;font-size:1.0625rem;font-weight:500;line-height:1.45;text-decoration:none;padding:10px 0}
+.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.theme{background:none;border:0;cursor:pointer;color:#c3c7d0}
+.theme:hover{color:#fff}
+.logo img{display:block;width:190px;height:auto}
+.top.big .in{flex-direction:column;justify-content:center}
+.top.big nav{justify-content:center}
+.top.big .logo img{width:min(680px,100%);margin:0 auto;padding:18px 0 34px}
+.band{background:var(--blue);color:#fff;padding-block:34px}
+.band h1{font-size:clamp(2.2rem,6vw,3.2rem)}
+.band p{margin-top:8px;font-size:1.15rem}
+.pg{padding-block:40px 60px}
+
+/* tags: solid for the owner's named games, outlined for extra points */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.tags span{background:#2458d6;color:#fff;font-weight:700;padding:3px 11px;border-radius:5px}
+.tags .x2{background:none;color:var(--hot);box-shadow:inset 0 0 0 2px currentColor}
+
+/* hand of the day, drawn as cards */
+.hand{display:flex;align-items:center;gap:12px;margin-top:4px}
+.fan{display:flex;flex:none;gap:3px}
+.pc{position:relative;width:34px;aspect-ratio:5/7;border-radius:5px;background:#fff;color:#111;
+  box-shadow:0 0 0 1px rgba(20,25,40,.28);font:700 1rem/1 "Zilla Slab",Georgia,serif;font-variant-numeric:lining-nums;padding:3px 4px}
+.pc.r{color:var(--red)}
+.pc i{position:absolute;inset:auto 0 3px;text-align:center;font:1.25rem/1 "Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif}
+.pc.bk{background:var(--blue);border:3px solid #fff;display:grid;place-items:center;padding:0}
+.pc.bk img{width:88%;height:auto}
+
+footer.site{background:#000;color:#fff}
+footer.site .in{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center;justify-content:center;padding-block:40px}
+footer.site img{width:260px;height:274px}
+footer.site p+p{margin-top:12px}
+footer.site a{color:#fff;display:block}
+footer.site span{color:#c3c7d0;overflow-wrap:anywhere}
+@media(min-width:721px){
+  .row .pc{width:42px;font-size:1.15rem}.row .pc i{font-size:1.5rem}
+  .row .hand{display:block}.row .hand .fan{margin-bottom:6px}
+}
+@media(max-width:720px){
+  .top .in{justify-content:center}.top nav{justify-content:center;gap:0 20px}
+  .logo{order:2}.logo img{width:210px;padding:8px 0 6px}
+}
+</style>
+</head>
+<body>
+<header class="top big"><div class="in">
+  <nav aria-label="Site">
+      <a href="/new/" aria-current="page">Home</a>
+      <a href="/new/leaderboard/">Leaderboard</a>
+      <a href="/new/schedule/">Schedule</a>
+      <a href="/new/results/">Recent games</a>
+      <a href="/new/venues/">Venues</a>
+      <a href="https://app.falconpokerleague.com/rsvp">RSVP</a>
+      <button class="theme" type="button">Light mode</button>
+  </nav>
+  <a class="logo" href="/new/"><img src="/new/assets/neon.webp" width="1400" height="468" alt="Falcon Poker League"></a>
+</div></header>
+<main>
+<script>
+/* Shared by the site's pages. Every value from a feed goes in as text, never as markup. */
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = String(text);
+  return n;
+}
+function add(parent) {
+  for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
+  return parent;
+}
+function $(id) { return document.getElementById(id); }
+function num(n) { return Math.round(Number(n || 0)).toLocaleString("en-US"); }
+function getFeed(name, query) {
+  return fetch("https://app.falconpokerleague.com/" + name + ".json" + (query || ""), { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+}
+function rsvpUrl(iso) { return "https://app.falconpokerleague.com/rsvp?night=" + encodeURIComponent(iso); }
+function points(m) { return m === 2 ? "Double points" : m === 3 ? "Triple points" : "×" + m + " points"; }
+// "Noon" reads lowercase inside a sentence; a clock time keeps its case.
+function clock(t) { return /^[A-Za-z]+$/.test(t || "") ? t.toLowerCase() : t || ""; }
+// The owner's named game (his wording) and any extra points.
+function tags(n) {
+  if (!n.event && !(n.multiplier > 1)) return null;
+  return add(el("div", "tags"), n.event ? el("span", null, n.event) : null,
+    n.multiplier > 1 ? el("span", "x2", points(n.multiplier)) : null);
+}
+// The hand of the day. The cards are one example of the hand; the words are the owner's.
+var HANDS = { threeofakind: "9S 9H 9C", straight: "5C 6D 7S 8H 9C", flush: "AH JH 8H 5H 2H", fullhouse: "QS QH QC 7D 7S",
+  fourofakind: "9S 9H 9C 9D", twopair: "KS KD 8C 8H", straightflush: "5S 6S 7S 8S 9S", royalflush: "10H JH QH KH AH" };
+var SUITS = { S: "\u2660", H: "\u2665", D: "\u2666", C: "\u2663" };
+function fan(hand) {
+  var key = hand.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/^3/, "three").replace(/^4/, "four").replace("okind", "ofakind").replace("ofaofakind", "ofakind");
+  var cards = HANDS[key], f = el("span", "fan");
+  f.setAttribute("aria-hidden", "true");
+  if (key === "progressive") {
+    for (var i = 0; i < 5; i++) { var img = el("img"); img.src = "/new/assets/falcon.png"; img.alt = ""; f.appendChild(add(el("span", "pc bk"), img)); }
+    return f;
+  }
+  if (!cards) return null;
+  cards.split(" ").forEach(function (c) {
+    var s = c.slice(-1);
+    f.appendChild(add(el("span", "pc" + (s === "H" || s === "D" ? " r" : ""), c.slice(0, -1)), el("i", null, SUITS[s] + "\uFE0E")));
+  });
+  return f;
+}
+</script>
+<!-- The home page: the next game, the nights ahead, the top five and the last game. Each part reads
+     its own feed and fails on its own, so one feed being down costs one part of the page. -->
+<style>
+.next{background:var(--red);color:#fff}
+.next .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px 56px;align-items:center;padding-block:44px}
+.next h1{font-size:clamp(2.3rem,6vw,3.7rem);line-height:1.08}
+.next p{margin-top:14px;font-size:1.2rem}
+.next .tags{margin-top:18px;font-size:1.2rem}
+.next .tags span,.next .tags .x2{background:var(--navy);color:#fff;box-shadow:none;padding:5px 14px}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:26px}
+.act a{color:#fff}
+.act .go{background:#fff;color:var(--red);text-decoration:none;font-weight:700;font-size:1.15rem;padding:13px 26px;border-radius:6px}
+.next .hand{flex-direction:column;gap:18px;margin:0}
+.next .hand b{font-size:1.2rem}
+.next .fan{gap:6px}
+.nb{white-space:nowrap}
+.next .pc{width:clamp(56px,7vw,82px);font-size:1.6rem;border-radius:8px;padding:7px 8px;box-shadow:0 2px 7px rgba(60,0,4,.45)}
+.next .pc i{font-size:2.5rem;bottom:8px}
+.news{background:var(--navy);color:#fff}
+.news .in{padding-block:22px}
+.news h2{color:#fff;font-size:1.5rem}
+.news p{margin-top:6px;white-space:pre-line;max-width:44em}
+.body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 64px;padding-block:52px 60px}
+.wide{grid-column:1/-1}
+.body ul,.body ol{list-style:none;margin:14px 0 18px;padding:0}
+.body li{display:grid;align-items:baseline;gap:2px 20px;padding:13px 0;border-top:1px solid var(--rule)}
+#ahead li{grid-template-columns:10.5em 6em minmax(0,1fr)}
+#ahead b{font-size:1.15rem}
+.stand li{grid-template-columns:1.75rem minmax(0,1fr) auto;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.stand li>:first-child{font-weight:700;color:var(--soft)}
+.stand li:first-child{font-weight:700;font-size:1.4rem}
+.stand li:first-child>:first-child{color:var(--hot)}
+@media(max-width:720px){
+  .next .in,.body{grid-template-columns:minmax(0,1fr)}
+  .next .in{padding-block:32px}
+  .next .hand{flex-direction:row;gap:14px}.next .pc{width:44px;font-size:1.15rem;padding:4px 5px;border-radius:5px}.next .pc i{font-size:1.5rem;bottom:4px}
+  .next .fan{gap:3px}.next .fan.n5 .pc{width:34px}
+  #ahead li{grid-template-columns:minmax(0,1fr) auto}
+  #ahead li>:last-child{grid-column:1/-1}
+}
+</style>
+<section class="news" id="news" hidden><div class="in"><h2 id="news-title" hidden></h2><p id="news-text"></p></div></section>
+<section class="next"><div class="in">
+  <div aria-live="polite">
+    <h1 id="when">Falcon Poker League</h1>
+    <div id="tags"></div>
+    <p id="checkin" hidden></p>
+    <p id="rsvps" hidden></p>
+    <div class="act"><a class="go" id="rsvp" href="https://app.falconpokerleague.com/rsvp">RSVP</a><a href="/new/venues/">Venues and maps</a></div>
+  </div>
+  <div id="hand"></div>
+</div></section>
+<div class="in body">
+  <section class="wide" id="coming" hidden><h2>Coming up</h2><ul id="ahead"></ul><a href="/new/schedule/">See the full schedule</a></section>
+  <section class="stand"><h2 id="st-title">Standings</h2><p class="sub" id="st-sub">Loading…</p><ol id="top5"></ol><a href="/new/leaderboard/">See the full leaderboard</a></section>
+  <section class="stand"><h2>Last game</h2><p class="sub" id="last-sub">Loading…</p><ol id="last"></ol><a href="/new/results/">See all results</a></section>
+</div>
+<script>
+getFeed("schedule").then(function (s) {
+  var a = s.announcement;
+  if (a && a.text) {
+    $("news-title").textContent = a.title || "";
+    $("news-title").hidden = !a.title;
+    $("news-text").textContent = a.text;
+    $("news").hidden = false;
+  }
+  // A night marked played is finished, so the page moves on with the results, not at midnight.
+  var nights = (s.nights || []).filter(function (n) { return !n.played && !n.cancelled; });
+  var n = nights.filter(function (x) { return x.is_today; })[0] || nights[0];
+  if (!n) { $("when").textContent = "No games on the calendar just now"; return; }
+  var at = clock(n.start);
+  $("when").textContent = (n.is_today ? (n.start === "Noon" ? "Today" : "Tonight") : n.weekday + ", " + n.day) +
+    (at ? ", " + at : "") + " at " + n.venue;
+  add($("tags"), tags(n));
+  var bits = [];
+  if (n.check_in) bits.push("Check in by " + n.check_in + ".");
+  if (n.reasons && n.reasons.length) bits.push("It's the " + n.reasons.join(", ") + ".");
+  $("checkin").textContent = bits.join(" ");
+  $("checkin").hidden = !bits.length;
+  if (n.rsvp > 0) { $("rsvps").textContent = n.rsvp + (n.rsvp === 1 ? " player has" : " players have") + " RSVP'd so far."; $("rsvps").hidden = false; }
+  $("rsvp").textContent = n.is_today ? (n.start === "Noon" ? "RSVP for today" : "RSVP for tonight") : "RSVP for " + n.weekday;
+  $("rsvp").href = rsvpUrl(n.iso);
+  if (n.hand) {
+    var f = fan(n.hand);
+    if (f) f.classList.add("n" + f.children.length);
+    add($("hand"), add(el("div", "hand"), f, add(el("b", null, "Hand of the day: "), el("span", "nb", n.hand))));
+  }
+  nights.filter(function (x) { return x !== n; }).slice(0, 3).forEach(function (x) {
+    add($("ahead"), add(el("li"), el("b", null, x.weekday + ", " + x.day), el("span", null, x.start || ""),
+      add(el("div", null, x.venue), tags(x))));
+    $("coming").hidden = false;
+  });
+}).catch(function () { $("checkin").textContent = "The schedule could not be loaded just now."; $("checkin").hidden = false; });
+
+function place(list, a, b, c) { add($(list), add(el("li"), el("span", null, a), el("span", null, b), el("span", null, c))); }
+getFeed("board").then(function (b) {
+  $("st-title").textContent = (b.season_label ? b.season_label + " s" : "S") + "tandings";
+  var top = (b.players || []).slice(0, 5);
+  $("st-sub").textContent = top.length ? "Top five through game " + b.game_count : "Standings appear after the first game of the season.";
+  top.forEach(function (p) { place("top5", p.rank, p.name, num(p.total)); });
+}).catch(function () { $("st-sub").textContent = "The standings could not be loaded just now."; });
+
+getFeed("results").then(function (r) {
+  var g = (r.games || []).filter(function (x) { return !x.cancelled; })[0];
+  if (!g) { $("last-sub").textContent = "No results yet this season."; return; }
+  $("last-sub").textContent = g.when + " at " + g.venue + (g.players ? ", " + g.players + " players" : "") +
+    ((g.podium || []).length ? "" : ". Results are still being entered.");
+  (g.podium || []).slice(0, 3).forEach(function (p) { place("last", p.place, p.name, p.place === 1 ? "Winner" : ""); });
+}).catch(function () { $("last-sub").textContent = "Results could not be loaded just now."; });
+</script>
+
+</main>
+<footer class="site"><div class="in">
+  <img src="/new/assets/better-1x.webp" srcset="/new/assets/better-1x.webp 1x, /new/assets/better-2x.webp 2x, /new/assets/better.webp 3x" width="260" height="274" alt="Play Better, Falcon Poker League" loading="lazy">
+  <div>
+    <p><a href="mailto:owner@falconpokerleague.com">Reach the league owner</a><span>owner@falconpokerleague.com</span></p>
+    <p><a href="mailto:website@falconpokerleague.com?subject=Website%20issue">Report a website problem</a><span>website@falconpokerleague.com</span></p>
+  </div>
+</div></footer>
+</body>
+</html>

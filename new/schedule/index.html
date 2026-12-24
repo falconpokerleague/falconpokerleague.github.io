@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule · Falcon Poker League</title>
+<meta name="description" content="The next three weeks of games, and what each night is worth.">
+<link rel="canonical" href="https://falconpokerleague.com/new/schedule/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Falcon Poker League">
+<meta property="og:title" content="Schedule · Falcon Poker League">
+<meta property="og:description" content="The next three weeks of games, and what each night is worth.">
+<meta property="og:url" content="https://falconpokerleague.com/new/schedule/">
+<meta property="og:image" content="https://falconpokerleague.com/new/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Neon Falcon Poker League sign with three aces and poker chips">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="/new/assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Zilla+Slab:wght@700&display=swap">
+
+<script>
+(function () {
+  var root = document.documentElement, m = null;
+  try { m = /(?:^|; )fpl_theme=(light|dark)/.exec(document.cookie); } catch (e) {}   // cookies blocked: stay dark
+  root.setAttribute("data-theme", m ? m[1] : "dark");
+  function label() {
+    var b = document.querySelector(".theme");
+    if (b) b.textContent = root.getAttribute("data-theme") === "light" ? "Dark mode" : "Light mode";
+  }
+  document.addEventListener("DOMContentLoaded", label);
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".theme")) return;
+    var t = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", t);
+    var ours = /(^|\.)falconpokerleague\.com$/.test(location.hostname);
+    try {
+      document.cookie = "fpl_theme=" + t + "; path=/; max-age=34560000; SameSite=Lax" +
+        (ours ? "; domain=falconpokerleague.com; Secure" : "");
+    } catch (e) {}
+    label();
+  });
+})();
+</script><style>
+/* The league's look (owner's neon falcon logo; owner picked dark with light as a choice, 2026-12-23).
+   Shared by the public site (scripts/build_site.py) and the RSVP page. Dark is the default;
+   data-theme="light" on <html> switches it (see _theme.html). One rule: the logo is the only neon. */
+:root{--red:#c4161f;--blue:#1d3f9e;--navy:#0f1f55;color-scheme:dark;
+  --bg:#0e1836;--tile:#17244c;--ink:#f3f5fb;--soft:#b7c1dc;--rule:#2f3f6e;--head:#fff;--link:#a9c2ff;--hot:#ff8b91}
+:root[data-theme=light]{color-scheme:light;
+  --bg:#fff;--tile:#fff;--ink:#15171c;--soft:#555b66;--rule:#d9dce3;--head:#1d3f9e;--link:#1d3f9e;--hot:#c4161f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
+  font:400 1.0625rem/1.45 Barlow,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.in{max-width:1080px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;font-weight:700;line-height:1.1;margin:0;
+  font-variant-numeric:lining-nums}
+h2{font-size:1.9rem;color:var(--head)}
+h3{font-size:1.45rem}
+p{margin:0}
+a{color:var(--link);font-weight:600;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #5b8cff;outline-offset:3px}
+.sub{margin-top:4px;color:var(--soft)}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:6px}
+
+/* header: black, so the neon sign sits on a dark wall in either theme */
+.top{background:#000;color:#fff}
+.top .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 30px;padding-block:8px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.top nav a,.theme{color:#fff;font-family:inherit;font-size:1.0625rem;font-weight:500;line-height:1.45;text-decoration:none;padding:10px 0}
+.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.theme{background:none;border:0;cursor:pointer;color:#c3c7d0}
+.theme:hover{color:#fff}
+.logo img{display:block;width:190px;height:auto}
+.top.big .in{flex-direction:column;justify-content:center}
+.top.big nav{justify-content:center}
+.top.big .logo img{width:min(680px,100%);margin:0 auto;padding:18px 0 34px}
+.band{background:var(--blue);color:#fff;padding-block:34px}
+.band h1{font-size:clamp(2.2rem,6vw,3.2rem)}
+.band p{margin-top:8px;font-size:1.15rem}
+.pg{padding-block:40px 60px}
+
+/* tags: solid for the owner's named games, outlined for extra points */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.tags span{background:#2458d6;color:#fff;font-weight:700;padding:3px 11px;border-radius:5px}
+.tags .x2{background:none;color:var(--hot);box-shadow:inset 0 0 0 2px currentColor}
+
+/* hand of the day, drawn as cards */
+.hand{display:flex;align-items:center;gap:12px;margin-top:4px}
+.fan{display:flex;flex:none;gap:3px}
+.pc{position:relative;width:34px;aspect-ratio:5/7;border-radius:5px;background:#fff;color:#111;
+  box-shadow:0 0 0 1px rgba(20,25,40,.28);font:700 1rem/1 "Zilla Slab",Georgia,serif;font-variant-numeric:lining-nums;padding:3px 4px}
+.pc.r{color:var(--red)}
+.pc i{position:absolute;inset:auto 0 3px;text-align:center;font:1.25rem/1 "Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif}
+.pc.bk{background:var(--blue);border:3px solid #fff;display:grid;place-items:center;padding:0}
+.pc.bk img{width:88%;height:auto}
+
+footer.site{background:#000;color:#fff}
+footer.site .in{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center;justify-content:center;padding-block:40px}
+footer.site img{width:260px;height:274px}
+footer.site p+p{margin-top:12px}
+footer.site a{color:#fff;display:block}
+footer.site span{color:#c3c7d0;overflow-wrap:anywhere}
+@media(min-width:721px){
+  .row .pc{width:42px;font-size:1.15rem}.row .pc i{font-size:1.5rem}
+  .row .hand{display:block}.row .hand .fan{margin-bottom:6px}
+}
+@media(max-width:720px){
+  .top .in{justify-content:center}.top nav{justify-content:center;gap:0 20px}
+  .logo{order:2}.logo img{width:210px;padding:8px 0 6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav aria-label="Site">
+      <a href="/new/">Home</a>
+      <a href="/new/leaderboard/">Leaderboard</a>
+      <a href="/new/schedule/" aria-current="page">Schedule</a>
+      <a href="/new/results/">Recent games</a>
+      <a href="/new/venues/">Venues</a>
+      <a href="https://app.falconpokerleague.com/rsvp">RSVP</a>
+      <button class="theme" type="button">Light mode</button>
+  </nav>
+  <a class="logo" href="/new/"><img src="/new/assets/neon.webp" width="1400" height="468" alt="Falcon Poker League"></a>
+</div></header>
+<main>
+<script>
+/* Shared by the site's pages. Every value from a feed goes in as text, never as markup. */
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = String(text);
+  return n;
+}
+function add(parent) {
+  for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
+  return parent;
+}
+function $(id) { return document.getElementById(id); }
+function num(n) { return Math.round(Number(n || 0)).toLocaleString("en-US"); }
+function getFeed(name, query) {
+  return fetch("https://app.falconpokerleague.com/" + name + ".json" + (query || ""), { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+}
+function rsvpUrl(iso) { return "https://app.falconpokerleague.com/rsvp?night=" + encodeURIComponent(iso); }
+function points(m) { return m === 2 ? "Double points" : m === 3 ? "Triple points" : "×" + m + " points"; }
+// "Noon" reads lowercase inside a sentence; a clock time keeps its case.
+function clock(t) { return /^[A-Za-z]+$/.test(t || "") ? t.toLowerCase() : t || ""; }
+// The owner's named game (his wording) and any extra points.
+function tags(n) {
+  if (!n.event && !(n.multiplier > 1)) return null;
+  return add(el("div", "tags"), n.event ? el("span", null, n.event) : null,
+    n.multiplier > 1 ? el("span", "x2", points(n.multiplier)) : null);
+}
+// The hand of the day. The cards are one example of the hand; the words are the owner's.
+var HANDS = { threeofakind: "9S 9H 9C", straight: "5C 6D 7S 8H 9C", flush: "AH JH 8H 5H 2H", fullhouse: "QS QH QC 7D 7S",
+  fourofakind: "9S 9H 9C 9D", twopair: "KS KD 8C 8H", straightflush: "5S 6S 7S 8S 9S", royalflush: "10H JH QH KH AH" };
+var SUITS = { S: "\u2660", H: "\u2665", D: "\u2666", C: "\u2663" };
+function fan(hand) {
+  var key = hand.toLowerCase().replace(/[^a-z0-9]/g, "").replace(/^3/, "three").replace(/^4/, "four").replace("okind", "ofakind").replace("ofaofakind", "ofakind");
+  var cards = HANDS[key], f = el("span", "fan");
+  f.setAttribute("aria-hidden", "true");
+  if (key === "progressive") {
+    for (var i = 0; i < 5; i++) { var img = el("img"); img.src = "/new/assets/falcon.png"; img.alt = ""; f.appendChild(add(el("span", "pc bk"), img)); }
+    return f;
+  }
+  if (!cards) return null;
+  cards.split(" ").forEach(function (c) {
+    var s = c.slice(-1);
+    f.appendChild(add(el("span", "pc" + (s === "H" || s === "D" ? " r" : ""), c.slice(0, -1)), el("i", null, SUITS[s] + "\uFE0E")));
+  });
+  return f;
+}
+</script>
+<style>
+.weeks{max-width:46em;margin-bottom:26px}
+.row{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 15rem 6.5rem;gap:6px 24px;align-items:center;padding:20px 0;border-top:1px solid var(--rule)}
+.row p{margin-top:3px}
+.d b{display:block;font-size:1.15rem}
+.turnpage{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid var(--rule)}
+.quiet{font:inherit;font-weight:600;background:none;color:var(--link);border:2px solid currentColor;border-radius:6px;padding:9px 16px;cursor:pointer}
+.quiet:disabled{color:var(--soft);opacity:.55;cursor:default}
+.month{margin-top:44px}
+.mh{display:flex;align-items:center;gap:18px;margin-bottom:16px}
+.mh h2{flex:1;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:solid var(--rule);border-width:1px 0 0 1px}
+.cal>*{border:solid var(--rule);border-width:0 1px 1px 0;padding:8px}
+.cal .dn{font-weight:600;color:var(--soft)}
+.cal .c{min-height:104px;font-size:.95rem;line-height:1.3}
+.cal .c>b{display:block;font:700 1.2rem "Zilla Slab",Georgia,serif;font-variant-numeric:lining-nums}
+.cal .past,.cal .out{color:var(--soft)}
+.cal .now{box-shadow:inset 0 0 0 3px var(--red)}
+.cal .tags{gap:4px;margin:4px 0}
+.cal .tags span{font-size:.85rem;padding:2px 7px}
+@media(max-width:860px){.month{display:none!important}}
+@media(max-width:720px){
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .row>:nth-child(2),.row>:nth-child(3){grid-column:1/-1}
+  .row .rs{grid-row:1;grid-column:2}
+}
+</style>
+<div class="band"><div class="in"><h1>Schedule</h1><p id="sub">Loading the schedule…</p></div></div>
+<div class="in pg" id="top-of-list">
+  <p class="weeks" id="weeks" hidden></p>
+  <div id="list"></div>
+  <div class="turnpage" id="pager" hidden><button class="quiet" id="prev" type="button">Earlier</button><b id="span"></b><button class="quiet" id="next" type="button">Later</button></div>
+  <section class="month" id="month" hidden>
+    <div class="mh"><button class="quiet" id="mprev" type="button">Previous month</button><h2 id="mname"></h2><button class="quiet" id="mnext" type="button">Next month</button></div>
+    <div class="cal" id="cal"></div>
+  </section>
+</div>
+<script>
+// Dates are read as LOCAL dates, so a night never slides a day at a UTC offset.
+function day(iso) { var p = iso.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function plus(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function isoOf(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+function fmt(d, o) { return d.toLocaleDateString("en-US", o); }
+
+function night(n) {
+  var open = !n.played && !n.past && !n.cancelled, info = el("div"), hand = el("div");
+  var time = !n.start ? (n.is_today ? "tonight" : "") : n.is_today ? (n.start === "Noon" ? "today at " : "tonight at ") + clock(n.start) : clock(n.start);
+  add(info, el("h3", null, n.venue + (time ? ", " + time : "")));
+  if (n.cancelled) add(info, el("p", null, "No game this night."));
+  else {
+    if (n.check_in) add(info, el("p", null, "Check in by " + n.check_in));
+    add(info, tags(n));
+    if (n.reasons && n.reasons.length) { var why = n.reasons.join(", "); add(info, el("p", "sub", why.charAt(0).toUpperCase() + why.slice(1))); }
+    if (n.rsvp > 0) add(info, el("p", null, n.rsvp + " RSVP'd"));
+    if (n.hand) add(hand, add(el("div", "hand"), fan(n.hand), el("span", null, n.hand)));
+  }
+  var rs = el("div", "rs");
+  if (open) { var a = el("a", "btn", "RSVP"); a.href = rsvpUrl(n.iso); a.setAttribute("aria-label", "RSVP for " + n.weekday + ", " + n.day); add(rs, a); }
+  return add(el("div", "row"), add(el("div", "d"), el("b", null, n.weekday), document.createTextNode(n.day)), info, hand, rs);
+}
+
+function weekly(nights, from, through) {
+  var start = day(from), pages = Math.max(1, Math.ceil((Math.round((day(through) - start) / 864e5) + 1) / 7)), page = 0;
+  function show() {
+    var lo = plus(start, page * 7), hi = plus(lo, 6), a = isoOf(lo), b = isoOf(hi), list = $("list");
+    list.textContent = "";
+    nights.forEach(function (n) { if (n.iso >= a && n.iso <= b) list.appendChild(night(n)); });
+    if (!list.firstChild) list.appendChild(el("p", null, "No games this week."));
+    $("span").textContent = page ? fmt(lo, { month: "short", day: "numeric" }) + " to " + fmt(hi, { month: "short", day: "numeric" }) : "The next 7 days";
+    $("prev").disabled = page === 0;
+    $("next").disabled = page >= pages - 1;
+  }
+  function go(by) { page += by; show(); $("top-of-list").scrollIntoView({ block: "start" }); }
+  $("prev").addEventListener("click", function () { go(-1); });
+  $("next").addEventListener("click", function () { go(1); });
+  $("pager").hidden = pages < 2;
+  show();
+}
+
+// The month calendar (wide screens): this month and the two after it, each fetched once.
+function monthly(todayIso) {
+  var t = day(todayIso), at = 0, seen = {};
+  function show() {
+    var mine = at, first = new Date(t.getFullYear(), t.getMonth() + at, 1), days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+    $("mname").textContent = fmt(first, { month: "long", year: "numeric" });
+    $("mprev").disabled = at === 0;
+    $("mnext").disabled = at === 2;
+    if (!seen[at]) seen[at] = getFeed("schedule", "?from=" + isoOf(first) + "&days=" + days).then(function (p) { return p.nights || []; });
+    seen[at].then(function (nights) { if (mine === at) draw(first, days, nights); })
+      .catch(function () { delete seen[mine]; if (mine === at) { $("cal").textContent = ""; $("cal").appendChild(el("p", null, "This month could not be loaded just now.")); } });
+  }
+  function draw(first, days, nights) {
+    var cal = $("cal"), by = {}, start = plus(first, -first.getDay()), end = plus(first, days - 1);
+    end = plus(end, 6 - end.getDay());
+    nights.forEach(function (n) { by[n.iso] = n; });
+    cal.textContent = "";
+    for (var h = 0; h < 7; h++) cal.appendChild(el("div", "dn", fmt(plus(start, h), { weekday: "short" })));
+    for (var d = start; d <= end; d = plus(d, 1)) {
+      var iso = isoOf(d), inside = d.getMonth() === first.getMonth(), n = inside && by[iso];
+      var c = add(el("div", "c" + (inside ? "" : " out") + (iso < todayIso ? " past" : "") + (iso === todayIso ? " now" : "")), el("b", null, d.getDate()));
+      if (n && !n.cancelled) add(c, el("div", null, n.venue), el("div", null, n.start), tags(n), n.hand ? el("div", null, "Hand: " + n.hand) : null, n.rsvp > 0 ? el("div", null, n.rsvp + " RSVP'd") : null);
+      cal.appendChild(c);
+    }
+  }
+  $("mprev").addEventListener("click", function () { if (at > 0) { at--; show(); } });
+  $("mnext").addEventListener("click", function () { if (at < 2) { at++; show(); } });
+  $("month").hidden = false;
+  show();
+}
+
+getFeed("schedule").then(function (s) {
+  $("sub").textContent = "Every night has its own hand of the day.";
+  var w = s.double_weeks || [];
+  if (w.length) {
+    add($("weeks"), el("b", null, "Double-points weeks this season: "), document.createTextNode(w.map(function (x) {
+      return x.label.replace(/ of season$/, "").toLowerCase() + ", " + x.from + " to " + x.to + (x.past ? " (done)" : ""); }).join("; ") + "."));
+    $("weeks").hidden = false;
+  }
+  var nights = s.nights || [], from = s.generated || s.from;
+  if (!nights.length || !from) { $("list").appendChild(el("p", null, "No games on the calendar just now.")); return; }
+  weekly(nights, from, s.through || nights[nights.length - 1].iso);
+  monthly(from);
+}).catch(function () { $("sub").textContent = "The schedule could not be loaded just now. Please check back shortly."; });
+</script>
+
+</main>
+<footer class="site"><div class="in">
+  <img src="/new/assets/better-1x.webp" srcset="/new/assets/better-1x.webp 1x, /new/assets/better-2x.webp 2x, /new/assets/better.webp 3x" width="260" height="274" alt="Play Better, Falcon Poker League" loading="lazy">
+  <div>
+    <p><a href="mailto:owner@falconpokerleague.com">Reach the league owner</a><span>owner@falconpokerleague.com</span></p>
+    <p><a href="mailto:website@falconpokerleague.com?subject=Website%20issue">Report a website problem</a><span>website@falconpokerleague.com</span></p>
+  </div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venues · Falcon Poker League</title>
+<meta name="description" content="Where we play, and which night each place hosts.">
+<link rel="canonical" href="https://falconpokerleague.com/new/venues/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Falcon Poker League">
+<meta property="og:title" content="Venues · Falcon Poker League">
+<meta property="og:description" content="Where we play, and which night each place hosts.">
+<meta property="og:url" content="https://falconpokerleague.com/new/venues/">
+<meta property="og:image" content="https://falconpokerleague.com/new/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Neon Falcon Poker League sign with three aces and poker chips">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="/new/assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Zilla+Slab:wght@700&display=swap">
+
+<script>
+(function () {
+  var root = document.documentElement, m = null;
+  try { m = /(?:^|; )fpl_theme=(light|dark)/.exec(document.cookie); } catch (e) {}   // cookies blocked: stay dark
+  root.setAttribute("data-theme", m ? m[1] : "dark");
+  function label() {
+    var b = document.querySelector(".theme");
+    if (b) b.textContent = root.getAttribute("data-theme") === "light" ? "Dark mode" : "Light mode";
+  }
+  document.addEventListener("DOMContentLoaded", label);
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".theme")) return;
+    var t = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", t);
+    var ours = /(^|\.)falconpokerleague\.com$/.test(location.hostname);
+    try {
+      document.cookie = "fpl_theme=" + t + "; path=/; max-age=34560000; SameSite=Lax" +
+        (ours ? "; domain=falconpokerleague.com; Secure" : "");
+    } catch (e) {}
+    label();
+  });
+})();
+</script><style>
+/* The league's look (owner's neon falcon logo; owner picked dark with light as a choice, 2026-12-23).
+   Shared by the public site (scripts/build_site.py) and the RSVP page. Dark is the default;
+   data-theme="light" on <html> switches it (see _theme.html). One rule: the logo is the only neon. */
+:root{--red:#c4161f;--blue:#1d3f9e;--navy:#0f1f55;color-scheme:dark;
+  --bg:#0e1836;--tile:#17244c;--ink:#f3f5fb;--soft:#b7c1dc;--rule:#2f3f6e;--head:#fff;--link:#a9c2ff;--hot:#ff8b91}
+:root[data-theme=light]{color-scheme:light;
+  --bg:#fff;--tile:#fff;--ink:#15171c;--soft:#555b66;--rule:#d9dce3;--head:#1d3f9e;--link:#1d3f9e;--hot:#c4161f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
+  font:400 1.0625rem/1.45 Barlow,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.in{max-width:1080px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;font-weight:700;line-height:1.1;margin:0;
+  font-variant-numeric:lining-nums}
+h2{font-size:1.9rem;color:var(--head)}
+h3{font-size:1.45rem}
+p{margin:0}
+a{color:var(--link);font-weight:600;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #5b8cff;outline-offset:3px}
+.sub{margin-top:4px;color:var(--soft)}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:6px}
+
+/* header: black, so the neon sign sits on a dark wall in either theme */
+.top{background:#000;color:#fff}
+.top .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 30px;padding-block:8px}
+.top nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.top nav a,.theme{color:#fff;font-family:inherit;font-size:1.0625rem;font-weight:500;line-height:1.45;text-decoration:none;padding:10px 0}
+.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.theme{background:none;border:0;cursor:pointer;color:#c3c7d0}
+.theme:hover{color:#fff}
+.logo img{display:block;width:190px;height:auto}
+.top.big .in{flex-direction:column;justify-content:center}
+.top.big nav{justify-content:center}
+.top.big .logo img{width:min(680px,100%);margin:0 auto;padding:18px 0 34px}
+.band{background:var(--blue);color:#fff;padding-block:34px}
+.band h1{font-size:clamp(2.2rem,6vw,3.2rem)}
+.band p{margin-top:8px;font-size:1.15rem}
+.pg{padding-block:40px 60px}
+
+/* tags: solid for the owner's named games, outlined for extra points */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.tags span{background:#2458d6;color:#fff;font-weight:700;padding:3px 11px;border-radius:5px}
+.tags .x2{background:none;color:var(--hot);box-shadow:inset 0 0 0 2px currentColor}
+
+/* hand of the day, drawn as cards */
+.hand{display:flex;align-items:center;gap:12px;margin-top:4px}
+.fan{display:flex;flex:none;gap:3px}
+.pc{position:relative;width:34px;aspect-ratio:5/7;border-radius:5px;background:#fff;color:#111;
+  box-shadow:0 0 0 1px rgba(20,25,40,.28);font:700 1rem/1 "Zilla Slab",Georgia,serif;font-variant-numeric:lining-nums;padding:3px 4px}
+.pc.r{color:var(--red)}
+.pc i{position:absolute;inset:auto 0 3px;text-align:center;font:1.25rem/1 "Segoe UI Symbol","Apple Symbols","DejaVu Sans",sans-serif}
+.pc.bk{background:var(--blue);border:3px solid #fff;display:grid;place-items:center;padding:0}
+.pc.bk img{width:88%;height:auto}
+
+footer.site{background:#000;color:#fff}
+footer.site .in{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center;justify-content:center;padding-block:40px}
+footer.site img{width:260px;height:274px}
+footer.site p+p{margin-top:12px}
+footer.site a{color:#fff;display:block}
+footer.site span{color:#c3c7d0;overflow-wrap:anywhere}
+@media(min-width:721px){
+  .row .pc{width:42px;font-size:1.15rem}.row .pc i{font-size:1.5rem}
+  .row .hand{display:block}.row .hand .fan{margin-bottom:6px}
+}
+@media(max-width:720px){
+  .top .in{justify-content:center}.top nav{justify-content:center;gap:0 20px}
+  .logo{order:2}.logo img{width:210px;padding:8px 0 6px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav aria-label="Site">
+      <a href="/new/">Home</a>
+      <a href="/new/leaderboard/">Leaderboard</a>
+      <a href="/new/schedule/">Schedule</a>
+      <a href="/new/results/">Recent games</a>
+      <a href="/new/venues/" aria-current="page">Venues</a>
+      <a href="https://app.falconpokerleague.com/rsvp">RSVP</a>
+      <button class="theme" type="button">Light mode</button>
+  </nav>
+  <a class="logo" href="/new/"><img src="/new/assets/neon.webp" width="1400" height="468" alt="Falcon Poker League"></a>
+</div></header>
+<main>
+<style>
+.ven{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px 40px;align-items:center;padding:30px 0;border-top:1px solid var(--rule)}
+.ven:first-child{border-top:0;padding-top:0}
+.day{font:700 1.3rem/1.2 "Zilla Slab",Georgia,serif;color:var(--link)}
+.ven h2{margin:2px 0 8px;color:var(--ink)}
+.ven .btn{margin-top:16px}
+.ven iframe{display:block;width:100%;height:240px;border:0;border-radius:8px}
+@media(max-width:720px){.ven{grid-template-columns:minmax(0,1fr)}.ven iframe{height:200px}}
+</style>
+<div class="band"><div class="in"><h1>Venues</h1><p>Where we play, and which day each place hosts.</p></div></div>
+<div class="in pg">
+<section class="ven"><div>
+  <p class="day">Mondays</p><h2>Jak&#39;s Dublin</h2>
+  
+  <p>Starts at 5:45 PM. Check in by 5:15 PM.</p>
+  <p>7715 Dublin Blvd, Colorado Springs, CO 80923</p>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jak%27s+Dublin%2C+7715+Dublin+Blvd%2C+Colorado+Springs%2C+CO+80923">Get directions</a>
+</div>
+<iframe src="https://www.google.com/maps?q=Jak%27s+Dublin%2C+7715+Dublin+Blvd%2C+Colorado+Springs%2C+CO+80923&amp;output=embed" title="Map to Jak&#39;s Dublin" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
+<section class="ven"><div>
+  <p class="day">Tuesdays</p><h2>Jak&#39;s Falcon</h2>
+  
+  <p>Starts at 6:00 PM. Check in by 5:30 PM.</p>
+  <p>11860 Stapleton Dr, Peyton, CO 80831</p>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jak%27s+Falcon%2C+11860+Stapleton+Dr%2C+Peyton%2C+CO+80831">Get directions</a>
+</div>
+<iframe src="https://www.google.com/maps?q=Jak%27s+Falcon%2C+11860+Stapleton+Dr%2C+Peyton%2C+CO+80831&amp;output=embed" title="Map to Jak&#39;s Falcon" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
+<section class="ven"><div>
+  <p class="day">Wednesdays &amp; Fridays</p><h2>Jak&#39;s Old Ranch</h2>
+  
+  <p>Starts at 6:00 PM. Check in by 5:30 PM.</p>
+  <p>3582 Blue Horizon Vw, Colorado Springs, CO 80920</p>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Jak%27s+Old+Ranch%2C+3582+Blue+Horizon+Vw%2C+Colorado+Springs%2C+CO+80920">Get directions</a>
+</div>
+<iframe src="https://www.google.com/maps?q=Jak%27s+Old+Ranch%2C+3582+Blue+Horizon+Vw%2C+Colorado+Springs%2C+CO+80920&amp;output=embed" title="Map to Jak&#39;s Old Ranch" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
+<section class="ven"><div>
+  <p class="day">Thursdays</p><h2>Red&#39;s American Grill</h2>
+  
+  <p>Starts at 6:00 PM. Check in by 5:30 PM.</p>
+  <p>7376 McLaughlin Rd, Falcon, CO 80831</p>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Red%27s+American+Grill%2C+7376+McLaughlin+Rd%2C+Falcon%2C+CO+80831">Get directions</a>
+</div>
+<iframe src="https://www.google.com/maps?q=Red%27s+American+Grill%2C+7376+McLaughlin+Rd%2C+Falcon%2C+CO+80831&amp;output=embed" title="Map to Red&#39;s American Grill" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
+<section class="ven"><div>
+  <p class="day">Saturdays</p><h2>Purple Toad</h2>
+  
+  <p>Starts at noon. Check in by 11:30 AM.</p>
+  <p>11870 Stapleton Dr, Peyton, CO 80831</p>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Purple+Toad%2C+11870+Stapleton+Dr%2C+Peyton%2C+CO+80831">Get directions</a>
+</div>
+<iframe src="https://www.google.com/maps?q=Purple+Toad%2C+11870+Stapleton+Dr%2C+Peyton%2C+CO+80831&amp;output=embed" title="Map to Purple Toad" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
+</div>
+</main>
+<footer class="site"><div class="in">
+  <img src="/new/assets/better-1x.webp" srcset="/new/assets/better-1x.webp 1x, /new/assets/better-2x.webp 2x, /new/assets/better.webp 3x" width="260" height="274" alt="Play Better, Falcon Poker League" loading="lazy">
+  <div>
+    <p><a href="mailto:owner@falconpokerleague.com">Reach the league owner</a><span>owner@falconpokerleague.com</span></p>
+    <p><a href="mailto:website@falconpokerleague.com?subject=Website%20issue">Report a website problem</a><span>website@falconpokerleague.com</span></p>
+  </div>
+</div></footer>
+</body>
+</html>
